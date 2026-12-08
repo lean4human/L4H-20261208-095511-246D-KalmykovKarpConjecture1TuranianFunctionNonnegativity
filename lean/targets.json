@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-095511-246D-KalmykovKarpConjecture1TuranianFunctionNonnegativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For vectors $\\mathbf a$ and $\\mathbf b$ as in the assumptions, define the shifted Gamma-normalized hypergeometric function by equation (10).\n\n$$\nf(\\mu;x)=\\sum_{n=0}^{\\infty}\n \\frac{\\prod_{i=1}^{p}\\Gamma(a_i+\\mu+n)}{\\prod_{j=1}^{q}\\Gamma(b_j+\\mu+n)}\n \\frac{x^n}{n!}.\n$$\n\nDoes the generalized Turanian of equation (9) satisfy the following inequality for every such $\\mathbf a,\\mathbf b$ and all real $\\mu\\ge 1$ and $\\alpha,\\beta,x\\ge 0$?\n\n$$\n\\Delta_f(\\alpha,\\beta;x)\n=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\n\\ge 0.\n$$",
+          "title": "Kalmykov–Karp Conjecture 1 on Nonnegativity of the Generalized Hypergeometric Turanian",
+          "value": "Theorem 3 establishes function nonnegativity when one of the two shifts is an integer. This clause asks whether it extends to two arbitrary nonnegative real shifts when $\\mu\\ge 1$. The sign of the entire function on $x\\ge 0$ is the quantity under study."
+        },
+        "zh": {
+          "statement": "对满足下列假设的参数向量 $\\mathbf a$ 与 $\\mathbf b$，按式 (10) 定义带伽马因子的平移超几何函数。\n\n$$\nf(\\mu;x)=\\sum_{n=0}^{\\infty}\n \\frac{\\prod_{i=1}^{p}\\Gamma(a_i+\\mu+n)}{\\prod_{j=1}^{q}\\Gamma(b_j+\\mu+n)}\n \\frac{x^n}{n!}.\n$$\n\n对每一组这样的 $\\mathbf a,\\mathbf b$，以及任意实数 $\\mu\\ge 1$ 和 $\\alpha,\\beta,x\\ge 0$，式 (9) 的广义图兰式是否满足以下不等式？\n\n$$\n\\Delta_f(\\alpha,\\beta;x)\n=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\n\\ge 0.\n$$",
+          "title": "Kalmykov 与 Karp 猜想 1 的广义超几何函数图兰式非负性",
+          "value": "定理 3 在其中一个平移量为整数时证明函数非负性。此处问 $\\mu\\ge 1$ 时能否将该结论推广到任意两个非负实数平移量，所求的是整个函数在 $x\\ge 0$ 上的符号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. I. Kalmykov",
+          "D. B. Karp"
+        ],
+        "locator": "arXiv:1611.06724v1 (21 November 2016), §3, Conjecture 1 (p. 6), extending the first conclusion of Theorem 3 (p. 5) under (13), with (9) and (10) on p. 5.",
+        "path": "README.md",
+        "prior_credit": "Kalmykov and Karp posed the conjecture in §3 and proved the integer-shift result in Theorem 3. TrureTuring's FunctionResult.result gives a Lean refutation of the conjectured function inequality using a positive numerator vector of length one and twelve denominator parameters.",
+        "revision": "b31d88ff82aa4125d6816a4f8f4a009cf40caddc",
+        "sha256": "5eb091376fea7d572d6756703167f937749df00e032b7123192542b85abc6f38"
+      },
+      "state": "preparing",
+      "target_digest": "5e680e845149d5b3dd5f24186015eb9bf5fc9bd4ab8f21bd62dc08d8e4855c90"
+    }
+  }
 }
