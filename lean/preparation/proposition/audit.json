@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target includes p=q and p=1. The §2 nonemptiness sentence can also be read as local to that section. The p=1 witness refutes the assertion on either reading.",
+      "clause": "parameter-vectors",
+      "conclusion": "The asserted sign is quantified over every pair of vectors satisfying these premises.",
+      "definitions": "Fin p and Fin q index the entries with multiplicity. Section 3 takes both unshifted subvectors empty, so a and b are the shifted subvectors.",
+      "dependencies": "Lean natural numbers, finite index types and Mathlib real numbers.",
+      "hypotheses": "The positive real entries are in the setting of (11)–(13). The manuscript explicitly carries the nonempty shifted numerator convention from §2 into its stated scope.",
+      "nonvacuity": "The verified counterexample has p=1, q=12 with a=(1) and all b entries 1/2.",
+      "quantifiers": "All positive numerator lengths, all denominator lengths at least the numerator length, and all vectors of the indicated lengths.",
+      "scope_and_credit": "Kalmykov and Karp, arXiv:1611.06724v1, §2 p. 2 and §3 p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=p−1 the last denominator is e_0(a)=1. When p=q the last numerator is also e_0(b)=1.",
+      "clause": "ratio-chain",
+      "conclusion": "The chain starts at e_q(b)/e_p(a) and ends at e_(q−p)(b)/e_0(a) in ascending order.",
+      "definitions": "Multiset.esymm sums products of k distinct indexed entries and counts repeated values with their index multiplicities.",
+      "dependencies": "Mathlib Multiset.esymm, finite products and real division.",
+      "hypotheses": "The ratio comparisons use positive entries and j<p≤q, so the natural-number subtractions agree with the integer indices and each denominator is positive.",
+      "nonvacuity": "At the witness the single comparison is (1/2)^12≤12(1/2)^11.",
+      "quantifiers": "Each adjacent comparison for j=0,…,p−1.",
+      "scope_and_credit": "Kalmykov and Karp, equation (13), arXiv:1611.06724v1, p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x=0 the series equals its n=0 Gamma ratio. At p=q the product ratio tends to one and the factorial still gives convergence.",
+      "clause": "shifted-gamma-series",
+      "conclusion": "Lean tsum represents the convergent series in equation (10) throughout the target domain.",
+      "definitions": "The coefficient uses the product of real Gamma values at a_i+μ+n divided by the corresponding product at b_j+μ+n, followed by x^n/n!.",
+      "dependencies": "Mathlib Real.Gamma, factorial and real infinite sums. The textual convergence argument follows from Gamma recurrence and the ratio test.",
+      "hypotheses": "Each Gamma argument is positive. For x>0 the term ratio is x/(n+1) times the ratio of the shifted monic products of degrees p and q. It tends to zero when p≤q.",
+      "nonvacuity": "The fixed upstream proof explicitly establishes summability of the three series used at the witness.",
+      "quantifiers": "The series ranges over every n≥0, for each of the four evaluation shifts and each allowed x.",
+      "scope_and_credit": "Kalmykov and Karp, equation (10) on p. 5 and the convergence range of equation (1) on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain contains μ=1 and x=0. A zero shift makes the Turanian zero.",
+      "clause": "nonnegative-real-shifts",
+      "conclusion": "The target asserts the function inequality on the whole corresponding real domain.",
+      "definitions": "μ is the common base shift. α and β are its two increments. x is the series variable.",
+      "dependencies": "The bounds and the four evaluation shifts use the order and addition on Mathlib real numbers.",
+      "hypotheses": "Theorem 3 requires an integer shift in its function conclusion. Conjecture 1 takes α and β arbitrary nonnegative reals and μ≥1. Theorem 3 introduces α≤β+1 with its coefficient clause.",
+      "nonvacuity": "The verified witness uses μ=1, α=β=1/2 and x=2000.",
+      "quantifiers": "Every real μ≥1, and independently every real α, β and x≥0.",
+      "scope_and_credit": "Kalmykov and Karp, Theorem 3 p. 5 and Conjecture 1 p. 6 of arXiv:1611.06724v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Interchanging α and β preserves the value. The branch with (12) asserts the opposite sign under its own premises.",
+      "clause": "function-nonnegativity",
+      "conclusion": "The frozen target asserts 0≤turanian. TrureTuring proves the negation with a strict negative evaluation at the admissible witness.",
+      "definitions": "The Turanian is the product at the two individual shifts minus the product at the base and combined shifts.",
+      "dependencies": "The target is Mathlib-only. The independently compiled adapter uses FunctionResult.result at the pinned TrureTuring revision.",
+      "hypotheses": "The branch inherits (13) and p≤q. The manuscript uses 1≤p under the stated §2 convention.",
+      "nonvacuity": "The Lean witness compares a geometric upper bound for the midpoint series and positive partial-sum lower bounds for the two outer series.",
+      "quantifiers": "Pointwise for every x≥0 and every admissible parameter and shift tuple.",
+      "scope_and_credit": "The original formula and conjecture are by Kalmykov and Karp. The convergent-series refutation is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "15dca02ebcd8ae664f37ce7dd15d0513444ec5f7e057652a9a73c195d3e11100",
+  "repository": "lean4human/L4H-20261208-095511-246D-KalmykovKarpConjecture1TuranianFunctionNonnegativity",
+  "reviewer_operation": "site-review-Eg-crhmL5Mlteu1k-2LC0eyemufol-ctxS15o1uQrZ0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript and Chinese publication agree with the function nonnegativity clause of Conjecture 1 in the p≤q branch. The clause anchors cover the positive real vectors, all consecutive inequalities of (13), the convergent series of (10), real shift bounds and the complete pointwise inequality of (9). The frozen target follows the reported §2 convention of a nonempty shifted numerator. A strict negative value at p=1 also settles the source reading that includes p=0. The α≤β+1 bound in Theorem 3 accompanies its coefficient assertion. The pinned version is the arXiv preprint dated 21 November 2016, and the DOI is given as the journal citation.",
+  "source_digest": "5eb091376fea7d572d6756703167f937749df00e032b7123192542b85abc6f38",
+  "target_id": "proposition"
+}
