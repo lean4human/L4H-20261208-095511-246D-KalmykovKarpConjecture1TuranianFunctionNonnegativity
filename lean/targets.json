@@ -24,6 +24,30 @@
           "value": "定理 3 在其中一个平移量为整数时证明函数非负性。此处问 $\\mu\\ge 1$ 时能否将该结论推广到任意两个非负实数平移量，所求的是整个函数在 $x\\ge 0$ 上的符号。"
         }
       },
+      "review": {
+        "boundary_cases": "The target keeps x=0, μ=1, p=q and zero shifts. The §2 nonempty numerator convention is stated explicitly in the manuscript. The witness has p=1, so the negative answer applies even if §3 permits p=0.",
+        "correspondence": {
+          "conclusion": "The real-valued Turanian is nonnegative at every admissible input.",
+          "correspondence": "Indexing by Fin preserves the parameter multiplicities and the complete ratio chain. The Gamma recurrence and p≤q give convergence on the full x domain. The sign and subtraction order are exactly those of (9) and Theorem 3.",
+          "definitions": "Equations (9) and (10) give the order of the two products and the Gamma-normalized series used by the target. The finite multiset of indexed entries is used for the elementary symmetric polynomials in (13).",
+          "hypotheses": "Positive real vectors, 1≤p≤q under the stated nonempty numerator convention, the ratio chain (13), and real μ≥1 and α, β, x≥0.",
+          "reviewer": "site-review-Eg-crhmL5Mlteu1k-2LC0eyemufol-ctxS15o1uQrZ0",
+          "scope": "The function-sign conclusion of the first branch of Theorem 3. The coefficient questions, the branch under (12) and the two-block claims have distinct scopes.",
+          "source_statement": "Kalmykov and Karp, arXiv:1611.06724v1, §3 Conjecture 1 p. 6, the first function conclusion of Theorem 3 p. 5 under equation (13)."
+        },
+        "dependencies": "The frozen target imports only Mathlib. The reviewed refutation imports the fixed TrureTuring FunctionResult module, whose only TrureTuring import is the shared Defs module.",
+        "domains": "Parameter lengths are natural numbers. Parameters, shifts and inputs are real. The series converges for all these x, including when p=q.",
+        "evidence": {
+          "audit_sha256": "8ccb1d1dd947e95947169091397f588f9db9ea2aa2a3f2dc47b14531aad35fcd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "15dca02ebcd8ae664f37ce7dd15d0513444ec5f7e057652a9a73c195d3e11100"
+        },
+        "nonvacuity": "The explicit witness uses p=1, q=12, a=(1), all b_j=1/2, μ=1, α=β=1/2 and x=2000. It satisfies (13) and gives a strictly negative function value.",
+        "preparer": "site-publication-b31d88ff82aa4125d6816a4f8f4a009cf40caddc",
+        "reviewer": "site-review-Eg-crhmL5Mlteu1k-2LC0eyemufol-ctxS15o1uQrZ0",
+        "source_sha256": "5eb091376fea7d572d6756703167f937749df00e032b7123192542b85abc6f38",
+        "target_digest": "5e680e845149d5b3dd5f24186015eb9bf5fc9bd4ab8f21bd62dc08d8e4855c90"
+      },
       "source": {
         "authors": [
           "S. I. Kalmykov",
@@ -35,7 +59,7 @@
         "revision": "b31d88ff82aa4125d6816a4f8f4a009cf40caddc",
         "sha256": "5eb091376fea7d572d6756703167f937749df00e032b7123192542b85abc6f38"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5e680e845149d5b3dd5f24186015eb9bf5fc9bd4ab8f21bd62dc08d8e4855c90"
     }
   }
