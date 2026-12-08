@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p,q$ be integers with $1\\le p\\le q$, and let $\\mathbf a=(a_1,\\ldots,a_p)$ and $\\mathbf b=(b_1,\\ldots,b_q)$ have strictly positive real entries.",
+      "id": "parameter-vectors",
+      "lean_fragment": "∀ (p q : ℕ) (a : Fin p → ℝ) (b : Fin q → ℝ),\n    1 ≤ p → p ≤ q → (∀ i, 0 < a i) → (∀ j, 0 < b j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{e_{q-j}(\\mathbf b)}{e_{p-j}(\\mathbf a)}\n\\le \\frac{e_{q-j-1}(\\mathbf b)}{e_{p-j-1}(\\mathbf a)}",
+      "id": "ratio-chain",
+      "lean_fragment": "esymm b (q - j) / esymm a (p - j) ≤\n      esymm b (q - j - 1) / esymm a (p - j - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f(\\mu;x)=\\sum_{n=0}^{\\infty}\n \\frac{\\prod_{i=1}^{p}\\Gamma(a_i+\\mu+n)}{\\prod_{j=1}^{q}\\Gamma(b_j+\\mu+n)}\n \\frac{x^n}{n!}.",
+      "id": "shifted-gamma-series",
+      "lean_fragment": "∑' n : ℕ, coeff a b (μ + n) * x ^ n / (n.factorial : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all real $\\mu\\ge 1$ and $\\alpha,\\beta,x\\ge 0$?",
+      "id": "nonnegative-real-shifts",
+      "lean_fragment": "∀ μ α β x : ℝ, 1 ≤ μ → 0 ≤ α → 0 ≤ β → 0 ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\n\\ge 0.",
+      "id": "function-nonnegativity",
+      "lean_fragment": "fval a b (μ + α) x * fval a b (μ + β) x -\n    fval a b μ x * fval a b (μ + α + β) x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b31d88ff82aa4125d6816a4f8f4a009cf40caddc",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for the pointwise sign of the Gamma-normalized generalized hypergeometric Turanian under condition (13). A strict negative value at admissible parameters answers this question.",
+      "credit": "S. I. Kalmykov and D. B. Karp posed Conjecture 1 in arXiv:1611.06724v1 on 21 November 2016. Their Theorem 3 gives the integer-shift result. TrureTuring's FunctionResult.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1 gives the formal refutation for the function branch.",
+      "motivation": "Theorem 3 proves nonnegativity of the generalized Turanian when one shift is integral. This part of Conjecture 1 asks whether that conclusion persists for two arbitrary nonnegative real shifts when the base shift is at least one.",
+      "statement": "For vectors $\\mathbf a$ and $\\mathbf b$ as in the assumptions, define the shifted Gamma-normalized hypergeometric function by equation (10).\n\n$$\nf(\\mu;x)=\\sum_{n=0}^{\\infty}\n \\frac{\\prod_{i=1}^{p}\\Gamma(a_i+\\mu+n)}{\\prod_{j=1}^{q}\\Gamma(b_j+\\mu+n)}\n \\frac{x^n}{n!}.\n$$\n\nDoes the generalized Turanian of equation (9) satisfy the following inequality for every such $\\mathbf a,\\mathbf b$ and all real $\\mu\\ge 1$ and $\\alpha,\\beta,x\\ge 0$?\n\n$$\n\\Delta_f(\\alpha,\\beta;x)\n=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\n\\ge 0.\n$$",
+      "title": "Kalmykov–Karp Conjecture 1 on Nonnegativity of the Generalized Hypergeometric Turanian"
+    },
+    "zh": {
+      "contribution": "冻结命题询问式 (13) 下带伽马因子的广义超几何函数图兰式在整个非负实轴上的逐点符号。一组满足假设且函数值严格为负的参数即可回答此问。",
+      "credit": "S. I. Kalmykov 与 D. B. Karp 于 2016 年 11 月 21 日在 arXiv:1611.06724v1 提出猜想 1，并在定理 3 证明整数平移情形。TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 FunctionResult.result 给出这个函数分支的形式化否证。",
+      "motivation": "定理 3 在一个平移量为整数时证明广义图兰式非负。猜想 1 的这个分支问，底平移量至少为一时，该结论能否推广到两个任意非负实数平移量。",
+      "statement": "对满足下列假设的参数向量 $\\mathbf a$ 与 $\\mathbf b$，按式 (10) 定义带伽马因子的平移超几何函数。\n\n$$\nf(\\mu;x)=\\sum_{n=0}^{\\infty}\n \\frac{\\prod_{i=1}^{p}\\Gamma(a_i+\\mu+n)}{\\prod_{j=1}^{q}\\Gamma(b_j+\\mu+n)}\n \\frac{x^n}{n!}.\n$$\n\n对每一组这样的 $\\mathbf a,\\mathbf b$，以及任意实数 $\\mu\\ge 1$ 和 $\\alpha,\\beta,x\\ge 0$，式 (9) 的广义图兰式是否满足以下不等式？\n\n$$\n\\Delta_f(\\alpha,\\beta;x)\n=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\n\\ge 0.\n$$",
+      "title": "Kalmykov 与 Karp 猜想 1 的广义超几何函数图兰式非负性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-095511-246D-KalmykovKarpConjecture1TuranianFunctionNonnegativity",
+  "review_scope": {
+    "boundary_cases": "The target keeps x=0, μ=1, p=q and zero shifts. The §2 nonempty numerator convention is stated explicitly in the manuscript. The witness has p=1, so the negative answer applies even if §3 permits p=0.",
+    "correspondence": {
+      "conclusion": "The real-valued Turanian is nonnegative at every admissible input.",
+      "correspondence": "Indexing by Fin preserves the parameter multiplicities and the complete ratio chain. The Gamma recurrence and p≤q give convergence on the full x domain. The sign and subtraction order are exactly those of (9) and Theorem 3.",
+      "definitions": "Equations (9) and (10) give the order of the two products and the Gamma-normalized series used by the target. The finite multiset of indexed entries is used for the elementary symmetric polynomials in (13).",
+      "hypotheses": "Positive real vectors, 1≤p≤q under the stated nonempty numerator convention, the ratio chain (13), and real μ≥1 and α, β, x≥0.",
+      "reviewer": "site-review-Eg-crhmL5Mlteu1k-2LC0eyemufol-ctxS15o1uQrZ0",
+      "scope": "The function-sign conclusion of the first branch of Theorem 3. The coefficient questions, the branch under (12) and the two-block claims have distinct scopes.",
+      "source_statement": "Kalmykov and Karp, arXiv:1611.06724v1, §3 Conjecture 1 p. 6, the first function conclusion of Theorem 3 p. 5 under equation (13)."
+    },
+    "dependencies": "The frozen target imports only Mathlib. The reviewed refutation imports the fixed TrureTuring FunctionResult module, whose only TrureTuring import is the shared Defs module.",
+    "domains": "Parameter lengths are natural numbers. Parameters, shifts and inputs are real. The series converges for all these x, including when p=q.",
+    "nonvacuity": "The explicit witness uses p=1, q=12, a=(1), all b_j=1/2, μ=1, α=β=1/2 and x=2000. It satisfies (13) and gives a strictly negative function value.",
+    "preparer": "site-publication-b31d88ff82aa4125d6816a4f8f4a009cf40caddc",
+    "reviewer": "site-review-Eg-crhmL5Mlteu1k-2LC0eyemufol-ctxS15o1uQrZ0",
+    "source_sha256": "5eb091376fea7d572d6756703167f937749df00e032b7123192542b85abc6f38",
+    "target_digest": "5e680e845149d5b3dd5f24186015eb9bf5fc9bd4ab8f21bd62dc08d8e4855c90"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Kalmykov",
+      "D. B. Karp"
+    ],
+    "locator": "arXiv:1611.06724v1 (21 November 2016), §3, Conjecture 1 (p. 6), extending the first conclusion of Theorem 3 (p. 5) under (13), with (9) and (10) on p. 5.",
+    "path": "README.md",
+    "prior_credit": "Kalmykov and Karp posed the conjecture in §3 and proved the integer-shift result in Theorem 3. TrureTuring's FunctionResult.result gives a Lean refutation of the conjectured function inequality using a positive numerator vector of length one and twelve denominator parameters.",
+    "revision": "b31d88ff82aa4125d6816a4f8f4a009cf40caddc",
+    "sha256": "5eb091376fea7d572d6756703167f937749df00e032b7123192542b85abc6f38"
+  },
+  "source_digest": "5eb091376fea7d572d6756703167f937749df00e032b7123192542b85abc6f38",
+  "sources": {
+    "README.md": {
+      "sha256": "5eb091376fea7d572d6756703167f937749df00e032b7123192542b85abc6f38"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\nimport Mathlib.RingTheory.MvPolynomial.Symmetric.Defs\n\nopen scoped BigOperators\n\n/-- The elementary symmetric polynomial on the indexed entries of a vector. -/\nnoncomputable def KalmykovKarpFunction.esymm {p : ℕ} (a : Fin p → ℝ) (k : ℕ) : ℝ :=\n  ((Finset.univ : Finset (Fin p)).val.map a).esymm k\n\n/-- The consecutive comparisons of the ratio chain in equation (13). -/\ndef KalmykovKarpFunction.cond13 {p q : ℕ} (a : Fin p → ℝ) (b : Fin q → ℝ) : Prop :=\n  ∀ j : ℕ, j < p →\n    esymm b (q - j) / esymm a (p - j) ≤\n      esymm b (q - j - 1) / esymm a (p - j - 1)\n\n/-- The shifted Gamma product ratio used in equation (10). -/\nnoncomputable def KalmykovKarpFunction.coeff {p q : ℕ}\n    (a : Fin p → ℝ) (b : Fin q → ℝ) (t : ℝ) : ℝ :=\n  (∏ i, Real.Gamma (a i + t)) / ∏ j, Real.Gamma (b j + t)\n\n/-- The Gamma-normalized hypergeometric series in equation (10). -/\nnoncomputable def KalmykovKarpFunction.fval {p q : ℕ}\n    (a : Fin p → ℝ) (b : Fin q → ℝ) (μ x : ℝ) : ℝ :=\n  ∑' n : ℕ, coeff a b (μ + n) * x ^ n / (n.factorial : ℝ)\n\n/-- The generalized Turanian in equation (9). -/\nnoncomputable def KalmykovKarpFunction.turanian {p q : ℕ}\n    (a : Fin p → ℝ) (b : Fin q → ℝ) (μ α β x : ℝ) : ℝ :=\n  fval a b (μ + α) x * fval a b (μ + β) x -\n    fval a b μ x * fval a b (μ + α + β) x\n\n/-- The function nonnegativity clause of Conjecture 1 in the range of equation (13). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p q : ℕ) (a : Fin p → ℝ) (b : Fin q → ℝ),\n    1 ≤ p → p ≤ q → (∀ i, 0 < a i) → (∀ j, 0 < b j) →\n      KalmykovKarpFunction.cond13 a b →\n      ∀ μ α β x : ℝ, 1 ≤ μ → 0 ≤ α → 0 ≤ β → 0 ≤ x →\n        0 ≤ KalmykovKarpFunction.turanian a b μ α β x\n",
+    "state": "preparing",
+    "target_digest": "5e680e845149d5b3dd5f24186015eb9bf5fc9bd4ab8f21bd62dc08d8e4855c90"
+  },
+  "target_id": "proposition"
+}
